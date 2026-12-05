@@ -13,26 +13,17 @@ partition patterns are available.
 The output is bit-exact with the upstream C++ encoder (commit `3cfae2e`) for all flag
 combinations that were tested. See [Verification](#verification).
 
+> [!NOTE]
+> **AI disclosure.** The C++ to Zig translation was done with AI assistance
+> ([Claude Code](https://claude.com/claude-code), Anthropic). The table generation, tests, and
+> reference comparison tool were also written with AI assistance. Correctness is checked by the
+> bit-exact comparison with the upstream encoder, not only by review.
+
 ## Installation
 
-Requires Zig `0.18.0-dev.1452` or later.
+Requires Zig `0.18.0-dev.1629` or later.
 
-This repository is private. The Zig package fetcher does not send credentials, so
-`zig fetch` cannot download it. Use a git submodule and a path dependency:
-
-```sh
-git submodule add git@github.com:medievalsoftware/zig-bc7fenc.git deps/zig-bc7fenc
-```
-
-In your `build.zig.zon`:
-
-```zig
-.dependencies = .{
-    .bc7f = .{ .path = "deps/zig-bc7fenc" },
-},
-```
-
-If the repository becomes public, `zig fetch` works instead of the submodule:
+Add the dependency to your `build.zig.zon`:
 
 ```sh
 zig fetch --save git+https://github.com/medievalsoftware/zig-bc7fenc#main
