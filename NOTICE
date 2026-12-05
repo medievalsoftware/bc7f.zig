@@ -1,0 +1,18 @@
+zig-bc7fenc
+
+This project is a Zig translation of the bc7f encoder from Basis Universal
+(transcoder/basisu_transcoder.cpp, namespace basist::bc7f). The tables in
+src/tables.zig are generated from the same file.
+
+Changes from the original: the C++ code was translated to Zig, the SSE4.1
+paths and the BC7-to-ASTC functions were left out, and a BC7 decoder and
+tests were added.
+
+Attribution notice from the original NOTICE file:
+
+  Basis Universal(TM) Supercompressed GPU Texture Compression Library
+
+  Copyright (c) 2016-2026 Binomial LLC.
+  All rights reserved except as granted under the Apache 2.0 license
+  (https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+  "Basis Universal" is a trademark of Binomial LLC.
