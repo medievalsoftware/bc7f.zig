@@ -17,7 +17,22 @@ combinations that were tested. See [Verification](#verification).
 
 Requires Zig `0.18.0-dev.1452` or later.
 
-Add the dependency to your `build.zig.zon`:
+This repository is private. The Zig package fetcher does not send credentials, so
+`zig fetch` cannot download it. Use a git submodule and a path dependency:
+
+```sh
+git submodule add git@github.com:medievalsoftware/zig-bc7fenc.git deps/zig-bc7fenc
+```
+
+In your `build.zig.zon`:
+
+```zig
+.dependencies = .{
+    .bc7f = .{ .path = "deps/zig-bc7fenc" },
+},
+```
+
+If the repository becomes public, `zig fetch` works instead of the submodule:
 
 ```sh
 zig fetch --save git+https://github.com/medievalsoftware/zig-bc7fenc#main
