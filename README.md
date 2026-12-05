@@ -1,4 +1,4 @@
-# zig-bc7fenc
+# bc7f.zig
 
 A pure Zig port of **bc7f**, the analytical real-time BC7 encoder from
 [Basis Universal](https://github.com/BinomialLLC/basis_universal). For a description of the
@@ -26,7 +26,7 @@ Requires Zig `0.18.0-dev.1629` or later.
 Add the dependency to your `build.zig.zon`:
 
 ```sh
-zig fetch --save git+https://github.com/medievalsoftware/zig-bc7fenc#main
+zig fetch --save git+https://github.com/medievalsoftware/bc7f.zig#main
 ```
 
 Then import the module in your `build.zig`:
